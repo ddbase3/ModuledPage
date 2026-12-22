@@ -17,11 +17,8 @@
 namespace Base3\ModuledPage;
 
 use Base3\CoreFoundation\Api\IContainer;
-use Base3\CoreFoundation\Api\IMvcView;
 use Base3\CoreFoundation\Api\IPlugin;
 use Base3\Core\Check;
-use Base3\Core\MvcView;
-use Base3\CoreFoundation\Language\Api\ILanguage;
 
 class ModuledPagePlugin implements IPlugin {
 
@@ -40,9 +37,6 @@ class ModuledPagePlugin implements IPlugin {
 		$this->container
 
 			->set(self::getName(), $this, IContainer::SHARED)
-
-			->set(IMvcView::class, fn($c) => new MvcView($c->get(ILanguage::class)))
-			->set('view', IMvcView::class, IContainer::ALIAS)
 
 						->set(
 								'moduledpagechecks',

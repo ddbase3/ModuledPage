@@ -42,3 +42,9 @@ References: `src/Page/GeneratedPage.php`, `src/Page/AbstractModuledPage.php`,
 `src/Content/DisplayPageModule.php`, `src/ModuledPagePlugin.php`, `README.md`.
 
 Change history: 2026-10-26, initial manifest-related technical inventory.
+
+## MVC binding location
+
+The generic view registration is owned by Core. This module continues to
+compose its existing page modules without introducing a data store, schema,
+recipients or retention changes through that registration move.
