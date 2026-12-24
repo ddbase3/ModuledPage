@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -32,11 +33,13 @@ final class ModuledPageRenderedTemplatesTest extends TestCase {
 
 	public function testPageContentRendersBackgroundWidthAndHtml(): void {
 		$module = new PageContent($this->view());
-		$module->setData([
-			'background' => '#abcdef',
-			'width' => 'full',
-			'content' => '<h2>Hello</h2>'
-		]);
+		$module->setData(
+			[
+				'background' => '#abcdef',
+				'width' => 'full',
+				'content' => '<h2>Hello</h2>'
+			]
+		);
 		$html = $module->getHtml();
 		self::assertStringContainsString('<section style="background:#abcdef;">', $html);
 		self::assertStringContainsString('<div class="full">', $html);
@@ -45,11 +48,13 @@ final class ModuledPageRenderedTemplatesTest extends TestCase {
 
 	public function testIframeRendersProvidedAttributes(): void {
 		$module = new IframeModule($this->view());
-		$module->setData([
-			'url' => 'https://example.test/embed',
-			'allow' => 'fullscreen',
-			'height' => '45vh'
-		]);
+		$module->setData(
+			[
+				'url' => 'https://example.test/embed',
+				'allow' => 'fullscreen',
+				'height' => '45vh'
+			]
+		);
 		$html = $module->getHtml();
 		self::assertStringContainsString('src="https://example.test/embed"', $html);
 		self::assertStringContainsString('allow="fullscreen"', $html);
@@ -84,16 +89,18 @@ final class ModuledPageRenderedTemplatesTest extends TestCase {
 
 	public function testModernTeaserRendersAllConfiguredTextAndLinkValues(): void {
 		$module = new ModernTeaserModule($this->view());
-		$module->setData([
-			'image' => '/teaser.jpg',
-			'align' => 'right',
-			'color1' => '#111',
-			'color2' => '#222',
-			'headline' => 'A headline',
-			'text' => 'Description',
-			'url' => '/details',
-			'link' => 'Read more'
-		]);
+		$module->setData(
+			[
+				'image' => '/teaser.jpg',
+				'align' => 'right',
+				'color1' => '#111',
+				'color2' => '#222',
+				'headline' => 'A headline',
+				'text' => 'Description',
+				'url' => '/details',
+				'link' => 'Read more'
+			]
+		);
 		$html = $module->getHtml();
 		self::assertStringContainsString('background-image:url(/teaser.jpg)', $html);
 		self::assertStringContainsString('<h3>A headline</h3>', $html);

@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Service;
@@ -56,9 +57,11 @@ final class ModuledPageServiceTest extends TestCase {
 
 	public function testGetOutputReturnsEmptyStringWhenMethodIsUnknown(): void {
 		$request = $this->createMock(IRequest::class);
-		$request->method('get')->willReturnMap([
-			['method', '', 'unknown'],
-		]);
+		$request->method('get')->willReturnMap(
+			[
+				['method', '', 'unknown'],
+			]
+		);
 
 		$classmap = $this->createStub(IClassMap::class);
 
@@ -69,10 +72,12 @@ final class ModuledPageServiceTest extends TestCase {
 
 	public function testGetOutputSchemaReturnsEmptyStringWhenPageModuleNameIsMissing(): void {
 		$request = $this->createMock(IRequest::class);
-		$request->method('get')->willReturnMap([
-			['method', '', 'schema'],
-			['pagemodule', '', ''],
-		]);
+		$request->method('get')->willReturnMap(
+			[
+				['method', '', 'schema'],
+				['pagemodule', '', ''],
+			]
+		);
 
 		$classmap = new ClassMapStub();
 		$service = new ModuledPageService($classmap, $request);
@@ -82,10 +87,12 @@ final class ModuledPageServiceTest extends TestCase {
 
 	public function testGetOutputSchemaReturnsEmptyStringWhenSchemaProviderNotFound(): void {
 		$request = $this->createMock(IRequest::class);
-		$request->method('get')->willReturnMap([
-			['method', '', 'schema'],
-			['pagemodule', '', 'does_not_exist'],
-		]);
+		$request->method('get')->willReturnMap(
+			[
+				['method', '', 'schema'],
+				['pagemodule', '', 'does_not_exist'],
+			]
+		);
 
 		$classmap = new ClassMapStub();
 		$service = new ModuledPageService($classmap, $request);
@@ -103,10 +110,12 @@ final class ModuledPageServiceTest extends TestCase {
 		];
 
 		$request = $this->createMock(IRequest::class);
-		$request->method('get')->willReturnMap([
-			['method', '', 'schema'],
-			['pagemodule', '', 'demoModule'],
-		]);
+		$request->method('get')->willReturnMap(
+			[
+				['method', '', 'schema'],
+				['pagemodule', '', 'demoModule'],
+			]
+		);
 
 		$schemaProvider = new ModuledPageServiceTestDouble1($schema);
 

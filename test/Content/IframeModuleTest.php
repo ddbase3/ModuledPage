@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -46,9 +47,11 @@ final class IframeModuleTest extends TestCase {
 
 		$view->expects(self::exactly(3))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
@@ -58,11 +61,14 @@ final class IframeModuleTest extends TestCase {
 
 		self::assertSame('<iframe></iframe>', $module->getHtml());
 
-		self::assertSame([
-			'url' => '',
-			'height' => '20em',
-			'allow' => '',
-		], $assigned);
+		self::assertSame(
+			[
+				'url' => '',
+				'height' => '20em',
+				'allow' => '',
+			],
+			$assigned
+		);
 	}
 
 	public function testGetHtmlOverridesDefaultsWithProvidedData(): void {
@@ -84,28 +90,35 @@ final class IframeModuleTest extends TestCase {
 
 		$view->expects(self::exactly(3))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
 			->willReturn('rendered');
 
 		$module = new IframeModule($view);
-		$module->setData([
-			'url' => 'https://example.com',
-			'height' => '42em',
-			'allow' => 'fullscreen',
-		]);
+		$module->setData(
+			[
+				'url' => 'https://example.com',
+				'height' => '42em',
+				'allow' => 'fullscreen',
+			]
+		);
 
 		self::assertSame('rendered', $module->getHtml());
 
-		self::assertSame([
-			'url' => 'https://example.com',
-			'height' => '42em',
-			'allow' => 'fullscreen',
-		], $assigned);
+		self::assertSame(
+			[
+				'url' => 'https://example.com',
+				'height' => '42em',
+				'allow' => 'fullscreen',
+			],
+			$assigned
+		);
 	}
 
 	public function testGetHtmlUsesDefaultsForMissingKeys(): void {
@@ -127,25 +140,32 @@ final class IframeModuleTest extends TestCase {
 
 		$view->expects(self::exactly(3))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
 			->willReturn('ok');
 
 		$module = new IframeModule($view);
-		$module->setData([
-			'url' => 'https://example.com/embed',
-		]);
+		$module->setData(
+			[
+				'url' => 'https://example.com/embed',
+			]
+		);
 
 		self::assertSame('ok', $module->getHtml());
 
-		self::assertSame([
-			'url' => 'https://example.com/embed',
-			'height' => '20em',
-			'allow' => '',
-		], $assigned);
+		self::assertSame(
+			[
+				'url' => 'https://example.com/embed',
+				'height' => '20em',
+				'allow' => '',
+			],
+			$assigned
+		);
 	}
 }

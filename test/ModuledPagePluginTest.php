@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test;
@@ -40,14 +41,20 @@ final class ModuledPagePluginTest extends TestCase {
 		$calls = [];
 
 		$container->method('set')
-			->willReturnCallback(function (string $name, $classDefinition, $flags = 0) use (&$calls, $container) {
+			->willReturnCallback(
+				function (
+					string $name,
+					$classDefinition,
+					$flags = 0
+				) use (&$calls, $container) {
 				$calls[] = [
 					'name' => $name,
 					'def' => $classDefinition,
 					'flags' => $flags
 				];
 				return $container;
-			});
+			}
+			);
 
 		$plugin = new ModuledPagePlugin($container);
 		$plugin->init();
@@ -85,20 +92,28 @@ final class ModuledPagePluginTest extends TestCase {
 		$viewFactory = null;
 
 		$container->method('set')
-			->willReturnCallback(function (string $name, $classDefinition, $flags = 0) use (&$viewFactory, $container) {
+			->willReturnCallback(
+				function (
+					string $name,
+					$classDefinition,
+					$flags = 0
+				) use (&$viewFactory, $container) {
 				if ($name === IMvcView::class) {
 					$viewFactory = $classDefinition;
 				}
 				return $container;
-			});
+			}
+			);
 
 		$container->method('get')
-			->willReturnCallback(function (string $name) {
+			->willReturnCallback(
+				function (string $name) {
 				if ($name === ILanguage::class) {
 					return new LanguageStub('en');
 				}
 				return null;
-			});
+			}
+			);
 
 		$plugin = new ModuledPagePlugin($container);
 		$plugin->init();

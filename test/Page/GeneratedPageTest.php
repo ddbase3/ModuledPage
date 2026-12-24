@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Page;
@@ -50,7 +51,11 @@ final class GeneratedPageTest extends TestCase {
 		}
 		$this->pageDirectory = rtrim(DIR_LOCAL, DIRECTORY_SEPARATOR) . '/Page';
 		$this->createdPageDirectory = !is_dir($this->pageDirectory);
-		if ($this->createdPageDirectory && !mkdir($this->pageDirectory, 0777, true) && !is_dir($this->pageDirectory)) {
+		if ($this->createdPageDirectory && !mkdir(
+			$this->pageDirectory,
+			0777,
+			true
+		) && !is_dir($this->pageDirectory)) {
 			self::fail('Cannot create page test directory.');
 		}
 
@@ -101,29 +106,89 @@ final class GeneratedPageTest extends TestCase {
 
 	public function testHeaderContentFooterSelectionHonorsUserLanguageAndActiveFlags(): void {
 		$classmap = new ClassMapStub();
-		$classmap->registerInstance(new PageTestHeader('default header', 10), PageTestHeader::getName(), [IPageModuleHeader::class]);
-		$classmap->registerInstance(new PageTestSecondHeader('excluded header', 3), PageTestSecondHeader::getName(), [IPageModuleHeader::class]);
-		$classmap->registerInstance(new PageTestContent('default content'), PageTestContent::getName(), [IPageModuleContent::class]);
-		$classmap->registerInstance(new PageTestFooter('default footer', 7), PageTestFooter::getName(), [IPageModuleFooter::class]);
-		$classmap->registerInstance(new PageTestSecondFooter('excluded footer', 1), PageTestSecondFooter::getName(), [IPageModuleFooter::class]);
-		$this->writePage([
-			'pageheaders' => [
-				['name' => PageTestHeader::getName(), 'data' => ['html' => 'visible header'], 'active' => true, 'user' => [7]],
-				['name' => PageTestSecondHeader::getName(), 'user' => [8]],
-				['name' => PageTestSecondHeader::getName(), 'active' => false]
-			],
-			'pagecontents' => [
-				['name' => PageTestContent::getName(), 'data' => ['html' => 'visible content'], 'user' => [7], 'language' => ['de']],
-				['name' => PageTestContent::getName(), 'data' => ['html' => 'hidden language'], 'language' => ['en']],
-				['name' => PageTestContent::getName(), 'data' => ['html' => 'hidden user'], 'user' => [8]],
-				['name' => PageTestContent::getName(), 'data' => ['html' => 'inactive content'], 'active' => false]
-			],
-			'pagefooters' => [
-				['name' => PageTestFooter::getName(), 'data' => ['html' => 'visible footer'], 'user' => [7]],
-				['name' => PageTestSecondFooter::getName(), 'user' => [8]],
-				['name' => PageTestSecondFooter::getName(), 'active' => false]
+		$classmap->registerInstance(
+			new PageTestHeader(
+				'default header',
+				10
+			),
+			PageTestHeader::getName(),
+			[IPageModuleHeader::class]
+		);
+		$classmap->registerInstance(
+			new PageTestSecondHeader(
+				'excluded header',
+				3
+			),
+			PageTestSecondHeader::getName(),
+			[IPageModuleHeader::class]
+		);
+		$classmap->registerInstance(
+			new PageTestContent('default content'),
+			PageTestContent::getName(),
+			[IPageModuleContent::class]
+		);
+		$classmap->registerInstance(
+			new PageTestFooter(
+				'default footer',
+				7
+			),
+			PageTestFooter::getName(),
+			[IPageModuleFooter::class]
+		);
+		$classmap->registerInstance(
+			new PageTestSecondFooter(
+				'excluded footer',
+				1
+			),
+			PageTestSecondFooter::getName(),
+			[IPageModuleFooter::class]
+		);
+		$this->writePage(
+			[
+				'pageheaders' => [
+					[
+						'name' => PageTestHeader::getName(),
+						'data' => ['html' => 'visible header'],
+						'active' => true,
+						'user' => [7]
+					],
+					['name' => PageTestSecondHeader::getName(), 'user' => [8]],
+					['name' => PageTestSecondHeader::getName(), 'active' => false]
+				],
+				'pagecontents' => [
+					[
+						'name' => PageTestContent::getName(),
+						'data' => ['html' => 'visible content'],
+						'user' => [7],
+						'language' => ['de']
+					],
+					[
+						'name' => PageTestContent::getName(),
+						'data' => ['html' => 'hidden language'],
+						'language' => ['en']
+					],
+					[
+						'name' => PageTestContent::getName(),
+						'data' => ['html' => 'hidden user'],
+						'user' => [8]
+					],
+					[
+						'name' => PageTestContent::getName(),
+						'data' => ['html' => 'inactive content'],
+						'active' => false
+					]
+				],
+				'pagefooters' => [
+					[
+						'name' => PageTestFooter::getName(),
+						'data' => ['html' => 'visible footer'],
+						'user' => [7]
+					],
+					['name' => PageTestSecondFooter::getName(), 'user' => [8]],
+					['name' => PageTestSecondFooter::getName(), 'active' => false]
+				]
 			]
-		]);
+		);
 
 		$assigned = [];
 		self::assertSame('rendered-page', $this->page($classmap, $this->view($assigned))->getOutput());
@@ -135,10 +200,18 @@ final class GeneratedPageTest extends TestCase {
 
 	public function testLanguageAndUserRestrictionsOnlyApplyWhenListsAreArrays(): void {
 		$classmap = new ClassMapStub();
-		$classmap->registerInstance(new PageTestContent('allowed'), PageTestContent::getName(), [IPageModuleContent::class]);
-		$this->writePage(['pagecontents' => [
-			['name' => PageTestContent::getName(), 'language' => 'en', 'user' => '8']
-		]]);
+		$classmap->registerInstance(
+			new PageTestContent('allowed'),
+			PageTestContent::getName(),
+			[IPageModuleContent::class]
+		);
+		$this->writePage(
+			[
+				'pagecontents' => [
+					['name' => PageTestContent::getName(), 'language' => 'en', 'user' => '8']
+				]
+			]
+		);
 		$assigned = [];
 		$this->page($classmap, $this->view($assigned))->getOutput();
 		self::assertSame("\nallowed\n\n", $assigned['bodyhtml']);
@@ -146,14 +219,43 @@ final class GeneratedPageTest extends TestCase {
 
 	public function testUnfilteredModulesRenderWithTheirProvidedData(): void {
 		$classmap = new ClassMapStub();
-		$classmap->registerInstance(new PageTestHeader('default'), PageTestHeader::getName(), [IPageModuleHeader::class]);
-		$classmap->registerInstance(new PageTestContent('default'), PageTestContent::getName(), [IPageModuleContent::class]);
-		$classmap->registerInstance(new PageTestFooter('default'), PageTestFooter::getName(), [IPageModuleFooter::class]);
-		$this->writePage([
-			'pageheaders' => [['name' => PageTestHeader::getName(), 'data' => ['html' => 'header data']]],
-			'pagecontents' => [['name' => PageTestContent::getName(), 'data' => ['html' => 'content data']]],
-			'pagefooters' => [['name' => PageTestFooter::getName(), 'data' => ['html' => 'footer data']]]
-		]);
+		$classmap->registerInstance(
+			new PageTestHeader('default'),
+			PageTestHeader::getName(),
+			[IPageModuleHeader::class]
+		);
+		$classmap->registerInstance(
+			new PageTestContent('default'),
+			PageTestContent::getName(),
+			[IPageModuleContent::class]
+		);
+		$classmap->registerInstance(
+			new PageTestFooter('default'),
+			PageTestFooter::getName(),
+			[IPageModuleFooter::class]
+		);
+		$this->writePage(
+			[
+				'pageheaders' => [
+					[
+						'name' => PageTestHeader::getName(),
+						'data' => ['html' => 'header data']
+					]
+				],
+				'pagecontents' => [
+					[
+						'name' => PageTestContent::getName(),
+						'data' => ['html' => 'content data']
+					]
+				],
+				'pagefooters' => [
+					[
+						'name' => PageTestFooter::getName(),
+						'data' => ['html' => 'footer data']
+					]
+				]
+			]
+		);
 		$assigned = [];
 		self::assertSame('rendered-page', $this->page($classmap, $this->view($assigned))->getOutput());
 		self::assertStringContainsString('header data', $assigned['headhtml']);
@@ -163,8 +265,19 @@ final class GeneratedPageTest extends TestCase {
 
 	public function testContentModuleMayRequireHeaderResolvedByClassMap(): void {
 		$classmap = new ClassMapStub();
-		$classmap->registerInstance(new PageTestHeader('required header'), PageTestHeader::getName(), [IPageModuleHeader::class]);
-		$classmap->registerInstance(new PageTestContent('body', [PageTestHeader::getName()]), PageTestContent::getName(), [IPageModuleContent::class]);
+		$classmap->registerInstance(
+			new PageTestHeader('required header'),
+			PageTestHeader::getName(),
+			[IPageModuleHeader::class]
+		);
+		$classmap->registerInstance(
+			new PageTestContent(
+				'body',
+				[PageTestHeader::getName()]
+			),
+			PageTestContent::getName(),
+			[IPageModuleContent::class]
+		);
 		$this->writePage(['pagecontents' => [['name' => PageTestContent::getName()]]]);
 		$assigned = [];
 		$this->page($classmap, $this->view($assigned))->getOutput();
@@ -198,9 +311,14 @@ final class GeneratedPageTest extends TestCase {
 
 	private function view(array &$assigned): IMvcView {
 		$view = $this->createStub(IMvcView::class);
-		$view->method('assign')->willReturnCallback(static function(string $key, mixed $value) use (&$assigned): void {
+		$view->method('assign')->willReturnCallback(
+			static function(
+				string $key,
+				mixed $value
+			) use (&$assigned): void {
 			$assigned[$key] = $value;
-		});
+		}
+		);
 		$view->method('loadTemplate')->willReturn('rendered-page');
 		return $view;
 	}

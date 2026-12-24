@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -46,9 +47,11 @@ final class PageContentTest extends TestCase {
 
 		$view->expects(self::exactly(3))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
@@ -58,11 +61,14 @@ final class PageContentTest extends TestCase {
 
 		self::assertSame('rendered', $module->getHtml());
 
-		self::assertSame([
-			'content' => '',
-			'background' => 'none',
-			'width' => 'frame',
-		], $assigned);
+		self::assertSame(
+			[
+				'content' => '',
+				'background' => 'none',
+				'width' => 'frame',
+			],
+			$assigned
+		);
 	}
 
 	public function testGetHtmlAssignsDefaultsThenOverridesWithDataAndRenders(): void {
@@ -91,9 +97,11 @@ final class PageContentTest extends TestCase {
 		// 3 defaults + 3 data assignments
 		$view->expects(self::exactly(6))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
@@ -105,12 +113,15 @@ final class PageContentTest extends TestCase {
 		self::assertSame('ok', $module->getHtml());
 
 		// Final assigned values must reflect overrides from $data
-		self::assertSame([
-			'content' => '<p>Hello</p>',
-			'background' => 'blue',
-			'width' => 'frame',
-			'extra' => 'value',
-		], $assigned);
+		self::assertSame(
+			[
+				'content' => '<p>Hello</p>',
+				'background' => 'blue',
+				'width' => 'frame',
+				'extra' => 'value',
+			],
+			$assigned
+		);
 	}
 
 	public function testGetSchemaReturnsExpectedJsonSchema(): void {

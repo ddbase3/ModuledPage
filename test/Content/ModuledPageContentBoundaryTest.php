@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -40,12 +41,15 @@ final class ModuledPageContentBoundaryTest extends TestCase {
 		$module = new PageContent($this->view($assigned));
 		$module->setData(['content' => 'Text', 'background' => 'red', 'extra' => 'value']);
 		self::assertSame('template', $module->getHtml());
-		self::assertSame([
-			'content' => 'Text',
-			'background' => 'red',
-			'width' => 'frame',
-			'extra' => 'value'
-		], $assigned);
+		self::assertSame(
+			[
+				'content' => 'Text',
+				'background' => 'red',
+				'width' => 'frame',
+				'extra' => 'value'
+			],
+			$assigned
+		);
 	}
 
 	public function testPanoramaDataCanOverrideDefaultsWithNull(): void {
@@ -85,9 +89,14 @@ final class ModuledPageContentBoundaryTest extends TestCase {
 
 	private function view(array &$assigned): IMvcView {
 		$view = $this->createStub(IMvcView::class);
-		$view->method('assign')->willReturnCallback(static function(string $key, mixed $value) use (&$assigned): void {
+		$view->method('assign')->willReturnCallback(
+			static function(
+				string $key,
+				mixed $value
+			) use (&$assigned): void {
 			$assigned[$key] = $value;
-		});
+		}
+		);
 		$view->method('loadTemplate')->willReturn('template');
 		return $view;
 	}

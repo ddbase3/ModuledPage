@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Content;
@@ -31,8 +32,10 @@ class IframeModule extends AbstractModuleContent {
 		$this->view->setPath(DIR_PLUGIN . 'ModuledPage');
 		$this->view->setTemplate('Content/IframeModule.php');
 		$defaults = array("url" => "", "height" => "20em", "allow" => "");
-		foreach ($defaults as $tag => $default) $this->view->assign($tag, isset($this->data[$tag]) ? $this->data[$tag] : $default);
+		foreach ($defaults as $tag => $default) $this->view->assign(
+			$tag,
+			isset($this->data[$tag]) ? $this->data[$tag] : $default
+		);
 		return $this->view->loadTemplate();
 	}
-
 }

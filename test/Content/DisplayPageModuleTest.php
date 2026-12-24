@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -47,18 +48,22 @@ final class DisplayPageModuleTest extends TestCase {
 
 		$classmap->expects(self::once())
 			->method('getInstances')
-			->with([
-				'interface' => IDisplay::class,
-				'name' => '',
-			])
+			->with(
+				[
+					'interface' => IDisplay::class,
+					'name' => '',
+				]
+			)
 			->willReturn([]);
 
 		$assigned = [];
 		$view->expects(self::exactly(2))
 			->method('assign')
-			->willReturnCallback(static function(string $name, mixed $value) use (&$assigned): void {
+			->willReturnCallback(
+				static function(string $name, mixed $value) use (&$assigned): void {
 				$assigned[$name] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
@@ -79,28 +84,34 @@ final class DisplayPageModuleTest extends TestCase {
 
 		$classmap->expects(self::once())
 			->method('getInstances')
-			->with([
-				'interface' => IDisplay::class,
-				'name' => 'mydisplay',
-			])
+			->with(
+				[
+					'interface' => IDisplay::class,
+					'name' => 'mydisplay',
+				]
+			)
 			->willReturn([]);
 
 		$assigned = [];
 		$view->expects(self::exactly(2))
 			->method('assign')
-			->willReturnCallback(static function(string $name, mixed $value) use (&$assigned): void {
+			->willReturnCallback(
+				static function(string $name, mixed $value) use (&$assigned): void {
 				$assigned[$name] = $value;
-			});
+			}
+			);
 
 		$view->method('setPath');
 		$view->method('setTemplate');
 		$view->method('loadTemplate')->willReturn('ok');
 
 		$module = new DisplayPageModule($view, $classmap);
-		$module->setData([
-			'display' => 'mydisplay',
-			'data' => ['a' => 1],
-		]);
+		$module->setData(
+			[
+				'display' => 'mydisplay',
+				'data' => ['a' => 1],
+			]
+		);
 
 		self::assertSame('ok', $module->getHtml());
 		self::assertSame(['content' => '', 'width' => 'frame'], $assigned);
@@ -125,10 +136,12 @@ final class DisplayPageModuleTest extends TestCase {
 
 		$classmap->expects(self::once())
 			->method('getInstances')
-			->with([
-				'interface' => IDisplay::class,
-				'name' => 'foo',
-			])
+			->with(
+				[
+					'interface' => IDisplay::class,
+					'name' => 'foo',
+				]
+			)
 			->willReturn([$display]);
 
 		$display->expects(self::once())
@@ -142,19 +155,23 @@ final class DisplayPageModuleTest extends TestCase {
 		$assigned = [];
 		$view->expects(self::exactly(2))
 			->method('assign')
-			->willReturnCallback(static function(string $name, mixed $value) use (&$assigned): void {
+			->willReturnCallback(
+				static function(string $name, mixed $value) use (&$assigned): void {
 				$assigned[$name] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
 			->willReturn('rendered-page');
 
 		$module = new DisplayPageModule($view, $classmap);
-		$module->setData([
-			'display' => 'foo',
-			'data' => ['x' => 'y'],
-		]);
+		$module->setData(
+			[
+				'display' => 'foo',
+				'data' => ['x' => 'y'],
+			]
+		);
 
 		self::assertSame('rendered-page', $module->getHtml());
 		self::assertSame(['content' => 'DISPLAY-OUTPUT', 'width' => 'frame'], $assigned);
@@ -177,19 +194,23 @@ final class DisplayPageModuleTest extends TestCase {
 		$assigned = [];
 		$view->expects(self::exactly(2))
 			->method('assign')
-			->willReturnCallback(static function(string $name, mixed $value) use (&$assigned): void {
+			->willReturnCallback(
+				static function(string $name, mixed $value) use (&$assigned): void {
 				$assigned[$name] = $value;
-			});
+			}
+			);
 
 		$view->method('setPath');
 		$view->method('setTemplate');
 		$view->method('loadTemplate')->willReturn('ok');
 
 		$module = new DisplayPageModule($view, $classmap);
-		$module->setData([
-			'display' => 'foo',
-			'data' => ['x' => 'y'],
-		]);
+		$module->setData(
+			[
+				'display' => 'foo',
+				'data' => ['x' => 'y'],
+			]
+		);
 
 		self::assertSame('ok', $module->getHtml());
 		self::assertSame(['content' => '', 'width' => 'frame'], $assigned);

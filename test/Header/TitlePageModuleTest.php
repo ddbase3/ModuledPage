@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Header;
@@ -28,9 +29,11 @@ final class TitlePageModuleTest extends TestCase {
 
 	public function testGetHtmlRendersCharsetViewportAndTitle(): void {
 		$module = new TitlePageModule();
-		$module->setData([
-			'title' => 'My Page',
-		]);
+		$module->setData(
+			[
+				'title' => 'My Page',
+			]
+		);
 
 		$expected = '<meta charset="utf-8">' . "\n"
 			. '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">' . "\n"
@@ -41,9 +44,11 @@ final class TitlePageModuleTest extends TestCase {
 
 	public function testAddMetaStoresValueOnObjectButDoesNotAffectGetHtml(): void {
 		$module = new TitlePageModule();
-		$module->setData([
-			'title' => 'My Page',
-		]);
+		$module->setData(
+			[
+				'title' => 'My Page',
+			]
+		);
 
 		$before = $module->getHtml();
 

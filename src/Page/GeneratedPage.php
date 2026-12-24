@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Page;
@@ -42,7 +43,10 @@ class GeneratedPage extends AbstractModuledPage implements IPageCatchall {
 		if ($pagecfg == null) return '';
 
 		foreach ($pagecfg['pageheaders'] as $pageheader) {
-			$pagemoduleheader = $this->classmap->getInstanceByInterfaceName(IPageModuleHeader::class, $pageheader["name"]);
+			$pagemoduleheader = $this->classmap->getInstanceByInterfaceName(
+				IPageModuleHeader::class,
+				$pageheader["name"]
+			);
 			if (isset($pageheader["active"]) && !$pageheader["active"]) continue;
 			if (isset($pageheader["user"]) && is_array($pageheader["user"])) {
 				if (!in_array($userid, $pageheader["user"])) continue;
@@ -52,7 +56,10 @@ class GeneratedPage extends AbstractModuledPage implements IPageCatchall {
 		}
 
 		foreach ($pagecfg['pagecontents'] as $pagecontent) {
-			$pagemodulecontent = $this->classmap->getInstanceByInterfaceName(IPageModuleContent::class, $pagecontent["name"]);
+			$pagemodulecontent = $this->classmap->getInstanceByInterfaceName(
+				IPageModuleContent::class,
+				$pagecontent["name"]
+			);
 			if (isset($pagecontent["active"]) && !$pagecontent["active"]) continue;
 			if (isset($pagecontent["user"]) && is_array($pagecontent["user"])) {
 				if (!in_array($userid, $pagecontent["user"])) continue;
@@ -66,7 +73,10 @@ class GeneratedPage extends AbstractModuledPage implements IPageCatchall {
 		}
 
 		foreach ($pagecfg['pagefooters'] as $pagefooter) {
-			$pagemodulefooter = $this->classmap->getInstanceByInterfaceName(IPageModuleFooter::class, $pagefooter["name"]);
+			$pagemodulefooter = $this->classmap->getInstanceByInterfaceName(
+				IPageModuleFooter::class,
+				$pagefooter["name"]
+			);
 			if (isset($pagefooter["active"]) && !$pagefooter["active"]) continue;
 			if (isset($pagefooter["user"]) && is_array($pagefooter["user"])) {
 				if (!in_array($userid, $pagefooter["user"])) continue;
@@ -84,7 +94,10 @@ class GeneratedPage extends AbstractModuledPage implements IPageCatchall {
 		if (!isset($_REQUEST["name"])) return null;
 		$files = array(rtrim(DIR_LOCAL, DIRECTORY_SEPARATOR) . "/Page/page-" . $_REQUEST["name"] . ".json");
 		foreach ($this->classmap->getPlugins() as $plugin)
-			$files[] = rtrim(DIR_PLUGIN, DIRECTORY_SEPARATOR) . "/" . $plugin . "/local/Page/page-" . $_REQUEST["name"] . ".json";
+			$files[] = rtrim(
+				DIR_PLUGIN,
+				DIRECTORY_SEPARATOR
+			) . "/" . $plugin . "/local/Page/page-" . $_REQUEST["name"] . ".json";
 		$pagecfgfile = "";
 		foreach ($files as $file) {
 			if (!file_exists($file)) continue;

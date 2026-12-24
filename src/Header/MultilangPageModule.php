@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Header;
@@ -39,7 +40,10 @@ class MultilangPageModule extends AbstractModuleHeader {
 
 		$elems = array();
 		$elems[] = '<base href="' . $cnf["url"] . '" />';
-		$elems[] = '<link rel="canonical" href="' . rtrim($cnf["url"], "/") . '/' . $this->language->getLanguage() . '/' . $name . '.' . $out . '" />';
+		$elems[] = '<link rel="canonical" href="' . rtrim(
+			$cnf["url"],
+			"/"
+		) . '/' . $this->language->getLanguage() . '/' . $name . '.' . $out . '" />';
 		return implode("\n", $elems);
 	}
 

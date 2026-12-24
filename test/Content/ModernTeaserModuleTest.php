@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Content;
@@ -54,28 +55,35 @@ final class ModernTeaserModuleTest extends TestCase {
 
 		$view->expects(self::exactly(3))
 			->method('assign')
-			->willReturnCallback(function (string $key, $value) use (&$assigned): void {
+			->willReturnCallback(
+				function (string $key, $value) use (&$assigned): void {
 				$assigned[$key] = $value;
-			});
+			}
+			);
 
 		$view->expects(self::once())
 			->method('loadTemplate')
 			->willReturn('rendered');
 
 		$module = new ModernTeaserModule($view);
-		$module->setData([
-			'title' => 'Hello',
-			'text' => 'World',
-			'cta' => 'Click',
-		]);
+		$module->setData(
+			[
+				'title' => 'Hello',
+				'text' => 'World',
+				'cta' => 'Click',
+			]
+		);
 
 		self::assertSame('rendered', $module->getHtml());
 
-		self::assertSame([
-			'title' => 'Hello',
-			'text' => 'World',
-			'cta' => 'Click',
-		], $assigned);
+		self::assertSame(
+			[
+				'title' => 'Hello',
+				'text' => 'World',
+				'cta' => 'Click',
+			],
+			$assigned
+		);
 	}
 
 	public function testGetHtmlAssignsNothingWhenNoDataAndRenders(): void {

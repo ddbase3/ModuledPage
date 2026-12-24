@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Page;
@@ -44,14 +45,17 @@ final class AbstractModuledPageTest extends TestCase {
 		$page = $this->page($view, new ClassMapStub());
 
 		self::assertSame('rendered-page', $page->getOutput());
-		self::assertSame([
-			'privacy' => 50,
-			'title' => '',
-			'headhtml' => "\n",
-			'bodyhtml' => "\n\n",
-			'foothtml' => "\n",
-			'language' => 'de'
-		], $assigned);
+		self::assertSame(
+			[
+				'privacy' => 50,
+				'title' => '',
+				'headhtml' => "\n",
+				'bodyhtml' => "\n\n",
+				'foothtml' => "\n",
+				'language' => 'de'
+			],
+			$assigned
+		);
 	}
 
 	public function testPageExposesUrlHelpAndTechnicalName(): void {
@@ -139,7 +143,11 @@ final class AbstractModuledPageTest extends TestCase {
 	public function testRepeatedDependencyDoesNotDuplicateOutputHeader(): void {
 		$assigned = [];
 		$classmap = new ClassMapStub();
-		$classmap->registerInstance(new PageTestHeader('required'), PageTestHeader::getName(), [IPageModuleHeader::class]);
+		$classmap->registerInstance(
+			new PageTestHeader('required'),
+			PageTestHeader::getName(),
+			[IPageModuleHeader::class]
+		);
 		$page = $this->page($this->view($assigned), $classmap);
 		$page->appendContent(new PageTestContent('first', [PageTestHeader::getName()]));
 		$page->appendContent(new PageTestContent('second', [PageTestHeader::getName()]));
@@ -181,7 +189,12 @@ final class AbstractModuledPageTest extends TestCase {
 	}
 
 	private function countHeaderLookups(ClassMapStub $classmap): int {
-		return count(array_filter($classmap->calls, static fn(array $call): bool => $call['method'] === 'getInstanceByInterfaceName'));
+		return count(
+			array_filter(
+				$classmap->calls,
+				static fn(array $call): bool => $call['method'] === 'getInstanceByInterfaceName'
+			)
+		);
 	}
 
 	private function page(IMvcView $view, ClassMapStub $classmap): PageTestHarness {
@@ -192,9 +205,14 @@ final class AbstractModuledPageTest extends TestCase {
 
 	private function view(array &$assigned): IMvcView {
 		$view = $this->createStub(IMvcView::class);
-		$view->method('assign')->willReturnCallback(static function(string $key, mixed $value) use (&$assigned): void {
+		$view->method('assign')->willReturnCallback(
+			static function(
+				string $key,
+				mixed $value
+			) use (&$assigned): void {
 			$assigned[$key] = $value;
-		});
+		}
+		);
 		$view->method('loadTemplate')->willReturn('rendered-page');
 		return $view;
 	}

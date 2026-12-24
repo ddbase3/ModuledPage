@@ -8,10 +8,11 @@
  * Page composition remains independent of individual host applications.
  *
  * Developed by Daniel Dahme
- * Licensed under GPL-3.0
+ * Licensed under GPL-3.0-or-later
  * https://www.gnu.org/licenses/gpl-3.0.en.html
  *
- * https://base3.de
+ * https://base3.de/v/moduledpage
+ * https://github.com/ddbase3/ModuledPage
  **********************************************************************/
 
 namespace Base3\ModuledPage\Test\Header;
@@ -28,9 +29,11 @@ final class BackgroundPageModuleTest extends TestCase {
 
 	public function testGetHtmlReturnsImageStyleWhenImageIsSet(): void {
 		$module = new BackgroundPageModule();
-		$module->setData([
-			'image' => 'https://example.com/bg.jpg',
-		]);
+		$module->setData(
+			[
+				'image' => 'https://example.com/bg.jpg',
+			]
+		);
 
 		$expected = '<style>body { background:url(https://example.com/bg.jpg) center no-repeat; background-size:cover; }</style>';
 		self::assertSame($expected, $module->getHtml());
@@ -38,9 +41,11 @@ final class BackgroundPageModuleTest extends TestCase {
 
 	public function testGetHtmlReturnsGradientStyleWhenGradientIsSet(): void {
 		$module = new BackgroundPageModule();
-		$module->setData([
-			'gradient' => ['red', 'blue'],
-		]);
+		$module->setData(
+			[
+				'gradient' => ['red', 'blue'],
+			]
+		);
 
 		$expected = '<style>body { background:linear-gradient(red, blue); }</style>';
 		self::assertSame($expected, $module->getHtml());
@@ -48,10 +53,12 @@ final class BackgroundPageModuleTest extends TestCase {
 
 	public function testGetHtmlPrefersImageOverGradientWhenBothAreSet(): void {
 		$module = new BackgroundPageModule();
-		$module->setData([
-			'image' => 'https://example.com/bg.jpg',
-			'gradient' => ['red', 'blue'],
-		]);
+		$module->setData(
+			[
+				'image' => 'https://example.com/bg.jpg',
+				'gradient' => ['red', 'blue'],
+			]
+		);
 
 		$expected = '<style>body { background:url(https://example.com/bg.jpg) center no-repeat; background-size:cover; }</style>';
 		self::assertSame($expected, $module->getHtml());
@@ -59,9 +66,11 @@ final class BackgroundPageModuleTest extends TestCase {
 
 	public function testGetHtmlReturnsEmptyStringWhenNoKnownDataIsSet(): void {
 		$module = new BackgroundPageModule();
-		$module->setData([
-			'other' => 'x',
-		]);
+		$module->setData(
+			[
+				'other' => 'x',
+			]
+		);
 
 		self::assertSame('', $module->getHtml());
 	}
